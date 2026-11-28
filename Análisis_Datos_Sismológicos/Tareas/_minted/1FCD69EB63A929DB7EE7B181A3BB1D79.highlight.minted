@@ -1,0 +1,11 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{obspy}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{UTCDateTime}
+
+\PYG{n}{t\PYGZus{}i} \PYG{o}{=} \PYG{n}{UTCDateTime}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}2018\PYGZhy{}05\PYGZhy{}04T22:32:54\PYGZdq{}}\PYG{p}{)} \PYG{o}{+} \PYG{l+m+mf}{12.45}
+\PYG{n}{t\PYGZus{}f} \PYG{o}{=} \PYG{n}{t\PYGZus{}i} \PYG{o}{+} \PYG{l+m+mi}{75}  \PYG{c+c1}{\PYGZsh{} Llegada de la onda P + 75 segundos (antes del 1er aftershock)}
+
+\PYG{n}{st\PYGZus{}sp} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{slice}\PYG{p}{(}\PYG{n}{starttime}\PYG{o}{=}\PYG{n}{t\PYGZus{}i}\PYG{p}{,} \PYG{n}{endtime}\PYG{o}{=}\PYG{n}{t\PYGZus{}f}\PYG{p}{)}
+
+\PYG{n}{out1} \PYG{o}{=} \PYG{n}{st\PYGZus{}sp}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{equal\PYGZus{}scale}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{size}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{1200}\PYG{p}{,} \PYG{l+m+mi}{900}\PYG{p}{),} \PYG{n}{number\PYGZus{}of\PYGZus{}ticks}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{,} \PYG{n}{show\PYGZus{}y\PYGZus{}UTC\PYGZus{}label}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\PYG{n}{out1}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}señalprincipal\PYGZus{}tarea1.png\PYGZdq{}}\PYG{p}{,} \PYG{n}{dpi}\PYG{o}{=}\PYG{l+m+mi}{600}\PYG{p}{)}
+\end{MintedVerbatim}

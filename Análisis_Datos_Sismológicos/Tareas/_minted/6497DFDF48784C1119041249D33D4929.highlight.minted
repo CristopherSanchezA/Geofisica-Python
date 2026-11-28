@@ -1,0 +1,33 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{obspy}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{UTCDateTime}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{obspy.clients.fdsn}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Client}
+
+\PYG{n}{client} \PYG{o}{=} \PYG{n}{Client}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}IRIS\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{t\PYGZus{}i} \PYG{o}{=} \PYG{n}{UTCDateTime}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}2018\PYGZhy{}05\PYGZhy{}04T22:32:54\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{t\PYGZus{}f} \PYG{o}{=} \PYG{n}{t\PYGZus{}i} \PYG{o}{+} \PYG{l+m+mi}{600}  \PYG{c+c1}{\PYGZsh{} 10 minutos (600 segundos)}
+
+\PYG{n}{inv} \PYG{o}{=} \PYG{n}{client}\PYG{o}{.}\PYG{n}{get\PYGZus{}stations}\PYG{p}{(}
+    \PYG{n}{network}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}IU\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{station}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}POHA\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}00,10,20\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{channel}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}BHZ,HNZ\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{starttime}\PYG{o}{=}\PYG{n}{t\PYGZus{}i}\PYG{p}{,}
+    \PYG{n}{endtime}\PYG{o}{=}\PYG{n}{t\PYGZus{}f}\PYG{p}{,}
+    \PYG{n}{level}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}response\PYGZdq{}}\PYG{p}{,}
+\PYG{p}{)}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{inv}\PYG{p}{)} \PYG{c+c1}{\PYGZsh{} Es como una jerarquía? Networks \PYGZhy{}\PYGZhy{}\PYGZgt{} Stations \PYGZhy{}\PYGZhy{}\PYGZgt{} Channels \PYGZhy{}\PYGZhy{}\PYGZgt{} Data?  Entonces debemos iterar sobre este objeto...}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{c+c1}{\PYGZsh{} Ahora queremos recorrer cada canal de la estación para obtener la información de cada uno.}
+
+\PYG{k}{for} \PYG{n}{network} \PYG{o+ow}{in} \PYG{n}{inv}\PYG{p}{:}
+    \PYG{k}{for} \PYG{n}{station} \PYG{o+ow}{in} \PYG{n}{network}\PYG{p}{:}
+        \PYG{k}{for} \PYG{n}{channel} \PYG{o+ow}{in} \PYG{n}{station}\PYG{p}{:}
+            \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{} Location: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{channel}\PYG{o}{.}\PYG{n}{location\PYGZus{}code}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ | Channel: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{channel}\PYG{o}{.}\PYG{n}{code}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+            \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{} Sample rate: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{channel}\PYG{o}{.}\PYG{n}{sample\PYGZus{}rate}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ Hz\PYGZdq{}}\PYG{p}{)}
+            \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{} Depth: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{channel}\PYG{o}{.}\PYG{n}{depth}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ m\PYGZdq{}}\PYG{p}{)}
+            \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{} Sensor: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{channel}\PYG{o}{.}\PYG{n}{sensor}\PYG{o}{.}\PYG{n}{description}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{ | Type: }\PYG{l+s+si}{\PYGZob{}}\PYG{n}{channel}\PYG{o}{.}\PYG{n}{sensor}\PYG{o}{.}\PYG{n}{type}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+            \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZdq{}}\PYG{o}{*}\PYG{l+m+mi}{45}\PYG{p}{)}
+\end{MintedVerbatim}

@@ -1,0 +1,29 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{obspy}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{obspy.io.sac.sacpz}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{attach\PYGZus{}paz}
+
+\PYG{n}{tr\PYGZus{}00} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}00\PYGZdq{}}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{attach\PYGZus{}paz}\PYG{p}{(}\PYG{n}{tr\PYGZus{}00}\PYG{p}{,} \PYG{n}{paz\PYGZus{}file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}SACPZ.IU.POHA.00.BHZ\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}demean\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}linear\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{taper}\PYG{p}{(}\PYG{n}{max\PYGZus{}percentage}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n+nb}{type}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}cosine\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{simulate}\PYG{p}{(}\PYG{n}{paz\PYGZus{}remove}\PYG{o}{=}\PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{stats}\PYG{o}{.}\PYG{n}{paz}\PYG{p}{,} \PYG{n}{pre\PYGZus{}filt}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mf}{0.001}\PYG{p}{,} \PYG{l+m+mf}{0.01}\PYG{p}{,} \PYG{l+m+mi}{8}\PYG{p}{,} \PYG{l+m+mi}{10}\PYG{p}{))}\PYG{o}{.}\PYG{n}{differentiate}\PYG{p}{()}\PYG{o}{.}\PYG{n}{differentiate}\PYG{p}{()}
+
+\PYG{n}{tr\PYGZus{}10} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}10\PYGZdq{}}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{attach\PYGZus{}paz}\PYG{p}{(}\PYG{n}{tr\PYGZus{}10}\PYG{p}{,} \PYG{n}{paz\PYGZus{}file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}SACPZ.IU.POHA.10.BHZ\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}demean\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}linear\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{taper}\PYG{p}{(}\PYG{n}{max\PYGZus{}percentage}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n+nb}{type}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}cosine\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{simulate}\PYG{p}{(}\PYG{n}{paz\PYGZus{}remove}\PYG{o}{=}\PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{stats}\PYG{o}{.}\PYG{n}{paz}\PYG{p}{,} \PYG{n}{pre\PYGZus{}filt}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mf}{0.001}\PYG{p}{,} \PYG{l+m+mf}{0.01}\PYG{p}{,} \PYG{l+m+mi}{15}\PYG{p}{,} \PYG{l+m+mi}{20}\PYG{p}{))}\PYG{o}{.}\PYG{n}{differentiate}\PYG{p}{()}\PYG{o}{.}\PYG{n}{differentiate}\PYG{p}{()}
+
+\PYG{n}{tr\PYGZus{}20} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}20\PYGZdq{}}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{attach\PYGZus{}paz}\PYG{p}{(}\PYG{n}{tr\PYGZus{}20}\PYG{p}{,} \PYG{n}{paz\PYGZus{}file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}SACPZ.IU.POHA.20.HNZ\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}demean\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}linear\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{taper}\PYG{p}{(}\PYG{n}{max\PYGZus{}percentage}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n+nb}{type}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}cosine\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{simulate}\PYG{p}{(}\PYG{n}{paz\PYGZus{}remove}\PYG{o}{=}\PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{stats}\PYG{o}{.}\PYG{n}{paz}\PYG{p}{,} \PYG{n}{pre\PYGZus{}filt}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mf}{0.001}\PYG{p}{,} \PYG{l+m+mf}{0.01}\PYG{p}{,} \PYG{l+m+mi}{40}\PYG{p}{,} \PYG{l+m+mi}{50}\PYG{p}{))}\PYG{o}{.}\PYG{n}{differentiate}\PYG{p}{()}\PYG{o}{.}\PYG{n}{differentiate}\PYG{p}{()}
+
+\PYG{n}{st\PYGZus{}acc} \PYG{o}{=} \PYG{n}{obspy}\PYG{o}{.}\PYG{n}{Stream}\PYG{p}{([}\PYG{n}{tr\PYGZus{}00}\PYG{p}{,} \PYG{n}{tr\PYGZus{}10}\PYG{p}{,} \PYG{n}{tr\PYGZus{}20}\PYG{p}{])}
+
+\PYG{n}{fig} \PYG{o}{=} \PYG{n}{st\PYGZus{}acc}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{equal\PYGZus{}scale}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{size}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{1200}\PYG{p}{,} \PYG{l+m+mi}{900}\PYG{p}{),} \PYG{n}{number\PYGZus{}of\PYGZus{}ticks}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{,} \PYG{n}{show\PYGZus{}y\PYGZus{}UTC\PYGZus{}label}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{show}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+
+\PYG{k}{for} \PYG{n}{ax} \PYG{o+ow}{in} \PYG{n}{fig}\PYG{o}{.}\PYG{n}{axes}\PYG{p}{:}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Aceleración (m/s²)\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fig}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}trazas\PYGZus{}acc\PYGZus{}tarea1.png\PYGZdq{}}\PYG{p}{,} \PYG{n}{dpi}\PYG{o}{=}\PYG{l+m+mi}{600}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{fig}\PYG{p}{)}
+\end{MintedVerbatim}

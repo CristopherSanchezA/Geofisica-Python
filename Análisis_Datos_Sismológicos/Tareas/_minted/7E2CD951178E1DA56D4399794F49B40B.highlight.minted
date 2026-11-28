@@ -1,0 +1,21 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{matplotlib.ticker}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{mtick}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{obspy}
+
+\PYG{n}{tr\PYGZus{}00g} \PYG{o}{=} \PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{tr\PYGZus{}10g} \PYG{o}{=} \PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{tr\PYGZus{}20g} \PYG{o}{=} \PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+
+\PYG{n}{tr\PYGZus{}00g}\PYG{o}{.}\PYG{n}{data} \PYG{o}{=} \PYG{p}{(}\PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{data} \PYG{o}{/} \PYG{l+m+mf}{9.81}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}  \PYG{c+c1}{\PYGZsh{} Convertir a \PYGZpc{}g}
+\PYG{n}{tr\PYGZus{}10g}\PYG{o}{.}\PYG{n}{data} \PYG{o}{=} \PYG{p}{(}\PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{data} \PYG{o}{/} \PYG{l+m+mf}{9.81}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}  \PYG{c+c1}{\PYGZsh{} Convertir a \PYGZpc{}g}
+\PYG{n}{tr\PYGZus{}20g}\PYG{o}{.}\PYG{n}{data} \PYG{o}{=} \PYG{p}{(}\PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{data} \PYG{o}{/} \PYG{l+m+mf}{9.81}\PYG{p}{)} \PYG{o}{*} \PYG{l+m+mi}{100}  \PYG{c+c1}{\PYGZsh{} Convertir a \PYGZpc{}g}
+\PYG{n}{st\PYGZus{}g} \PYG{o}{=} \PYG{n}{obspy}\PYG{o}{.}\PYG{n}{Stream}\PYG{p}{([}\PYG{n}{tr\PYGZus{}00g}\PYG{p}{,} \PYG{n}{tr\PYGZus{}10g}\PYG{p}{,} \PYG{n}{tr\PYGZus{}20g}\PYG{p}{])}
+\PYG{n}{out\PYGZus{}tg} \PYG{o}{=} \PYG{n}{st\PYGZus{}g}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{equal\PYGZus{}scale}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{size}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{1200}\PYG{p}{,} \PYG{l+m+mi}{900}\PYG{p}{),} \PYG{n}{number\PYGZus{}of\PYGZus{}ticks}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{,} \PYG{n}{show\PYGZus{}y\PYGZus{}UTC\PYGZus{}label}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{show}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+
+\PYG{k}{for} \PYG{n}{ax} \PYG{o+ow}{in} \PYG{n}{out\PYGZus{}tg}\PYG{o}{.}\PYG{n}{axes}\PYG{p}{:}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{yaxis}\PYG{o}{.}\PYG{n}{set\PYGZus{}major\PYGZus{}formatter}\PYG{p}{(}\PYG{n}{mtick}\PYG{o}{.}\PYG{n}{PercentFormatter}\PYG{p}{(}\PYG{n}{decimals}\PYG{o}{=}\PYG{l+m+mi}{1}\PYG{p}{))}
+    \PYG{n}{ax}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Aceleración (}\PYG{l+s+si}{\PYGZpc{}g}\PYG{l+s+s2}{)\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{out\PYGZus{}tg}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}trazas\PYGZus{}pg\PYGZus{}tarea1.png\PYGZdq{}}\PYG{p}{,} \PYG{n}{dpi}\PYG{o}{=}\PYG{l+m+mi}{600}\PYG{p}{)}
+\PYG{n}{display}\PYG{p}{(}\PYG{n}{out\PYGZus{}tg}\PYG{p}{)}
+\end{MintedVerbatim}
