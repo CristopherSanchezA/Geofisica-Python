@@ -1,0 +1,40 @@
+* **********************************
+* NETWORK   (KNETWK): DK
+* STATION    (KSTNM): DY2G
+* LOCATION   (KHOLE): 10
+* CHANNEL   (KCMPNM): HHZ
+* CREATED           : 2026-12-10T22:33:58
+* START             : 2013-01-10T10:00:30
+* END               : 
+* DESCRIPTION       : Raven Camp, Greenland
+* LATITUDE          : 66.479599
+* LONGITUDE         : -46.309399
+* ELEVATION         : 2132.0
+* DEPTH             : 0.0
+* DIP               : 0.0
+* AZIMUTH           : 0.0
+* SAMPLE RATE       : 100.0
+* INPUT UNIT        : M
+* OUTPUT UNIT       : COUNTS
+* INSTTYPE          : Guralp Cold CMG3T/PASSCAL 6-chan Quanterra 330 Lin
+* INSTGAIN          : 1.500070e+03 (M/S)
+* COMMENT           : 
+* SENSITIVITY       : 6.291760e+08 (M/S)
+* A0                : 2.307590e+06
+* **********************************
+ZEROS	4
+	+0.000000e+00	+0.000000e+00	
+	+0.000000e+00	+0.000000e+00	
+	+0.000000e+00	+0.000000e+00	
+	-6.559000e+02	+0.000000e+00	
+POLES	5
+	-3.701000e-02	+3.701000e-02	
+	-3.701000e-02	-3.701000e-02	
+	-2.450000e+02	+4.819000e+02	
+	-2.450000e+02	-4.819000e+02	
+	-5.179000e+03	+0.000000e+00	
+CONSTANT	1.451880e+15
+
+
+
+

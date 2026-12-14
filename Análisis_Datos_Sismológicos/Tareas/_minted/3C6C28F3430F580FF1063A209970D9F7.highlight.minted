@@ -1,0 +1,61 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{obspy}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{UTCDateTime}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{obspy.clients.fdsn}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{Client}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{matplotlib.pyplot}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{plt}
+
+\PYG{n}{client} \PYG{o}{=} \PYG{n}{Client}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}IRIS\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{t\PYGZus{}i} \PYG{o}{=} \PYG{n}{UTCDateTime}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}2018\PYGZhy{}05\PYGZhy{}05T04:15:00\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{t\PYGZus{}f} \PYG{o}{=} \PYG{n}{t\PYGZus{}i} \PYG{o}{+} \PYG{l+m+mi}{120}  \PYG{c+c1}{\PYGZsh{} 2 minutos (antes de la llegada de la onda P)}
+
+\PYG{n}{st} \PYG{o}{=} \PYG{n}{client}\PYG{o}{.}\PYG{n}{get\PYGZus{}waveforms}\PYG{p}{(}
+    \PYG{n}{network}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}IU\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{station}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}POHA\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}00,10,20\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{channel}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}BHZ,HNZ\PYGZdq{}}\PYG{p}{,}
+    \PYG{n}{starttime}\PYG{o}{=}\PYG{n}{t\PYGZus{}i}\PYG{p}{,}
+    \PYG{n}{endtime}\PYG{o}{=}\PYG{n}{t\PYGZus{}f}\PYG{p}{,)}
+
+\PYG{n}{fig}\PYG{p}{,} \PYG{n}{ax} \PYG{o}{=} \PYG{n}{plt}\PYG{o}{.}\PYG{n}{subplots}\PYG{p}{(}\PYG{n}{nrows}\PYG{o}{=}\PYG{l+m+mi}{3}\PYG{p}{,} \PYG{n}{ncols}\PYG{o}{=}\PYG{l+m+mi}{1}\PYG{p}{,} \PYG{n}{figsize}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{,} \PYG{l+m+mi}{12}\PYG{p}{),} \PYG{n}{sharex}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+
+\PYG{n}{tr\PYGZus{}00} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}00\PYGZdq{}}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}demean\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}linear\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{taper}\PYG{p}{(}\PYG{n}{max\PYGZus{}percentage}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n+nb}{type}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}cosine\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}00}\PYG{o}{.}\PYG{n}{spectrogram}\PYG{p}{(}\PYG{n}{axes}\PYG{o}{=}\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{],} \PYG{n}{wlen}\PYG{o}{=}\PYG{l+m+mf}{2.0}\PYG{p}{,} \PYG{n}{per\PYGZus{}lap}\PYG{o}{=}\PYG{l+m+mf}{0.9}\PYG{p}{,} \PYG{n}{dbscale}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{log}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{show}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}IU.POHA.00.BHZ (fs = 20 Hz)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Frecuencia (Hz)\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{tr\PYGZus{}10} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}10\PYGZdq{}}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}demean\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}linear\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{taper}\PYG{p}{(}\PYG{n}{max\PYGZus{}percentage}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n+nb}{type}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}cosine\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}10}\PYG{o}{.}\PYG{n}{spectrogram}\PYG{p}{(}\PYG{n}{axes}\PYG{o}{=}\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{],} \PYG{n}{wlen}\PYG{o}{=}\PYG{l+m+mf}{2.0}\PYG{p}{,} \PYG{n}{per\PYGZus{}lap}\PYG{o}{=}\PYG{l+m+mf}{0.9}\PYG{p}{,} \PYG{n}{dbscale}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{log}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{show}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}IU.POHA.10.BHZ (fs = 40 Hz)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Frecuencia (Hz)\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{tr\PYGZus{}20} \PYG{o}{=} \PYG{n}{st}\PYG{o}{.}\PYG{n}{select}\PYG{p}{(}\PYG{n}{location}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}20\PYGZdq{}}\PYG{p}{)[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{copy}\PYG{p}{()}
+\PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}demean\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{detrend}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}linear\PYGZdq{}}\PYG{p}{)}\PYG{o}{.}\PYG{n}{taper}\PYG{p}{(}\PYG{n}{max\PYGZus{}percentage}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n+nb}{type}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}cosine\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{tr\PYGZus{}20}\PYG{o}{.}\PYG{n}{spectrogram}\PYG{p}{(}\PYG{n}{axes}\PYG{o}{=}\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{],} \PYG{n}{wlen}\PYG{o}{=}\PYG{l+m+mf}{2.0}\PYG{p}{,} \PYG{n}{per\PYGZus{}lap}\PYG{o}{=}\PYG{l+m+mf}{0.9}\PYG{p}{,} \PYG{n}{dbscale}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{log}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{,} \PYG{n}{show}\PYG{o}{=}\PYG{k+kc}{False}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}title}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}IU.POHA.20.HNZ (fs = 100 Hz)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}ylabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Frecuencia (Hz)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]}\PYG{o}{.}\PYG{n}{set\PYGZus{}xlabel}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Tiempo desde 2018\PYGZhy{}05\PYGZhy{}05T04:15:00 UTC (s)\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{t\PYGZus{}i\PYGZus{}m22} \PYG{o}{=} \PYG{l+m+mi}{64}  \PYG{c+c1}{\PYGZsh{} \PYGZti{}04:16:04 UTC (inicio arribo P)}
+\PYG{n}{t\PYGZus{}f\PYGZus{}m22} \PYG{o}{=} \PYG{l+m+mi}{84}  \PYG{c+c1}{\PYGZsh{} \PYGZti{}04:16:24 UTC (fin de la coda principal)}
+
+\PYG{k}{for} \PYG{n}{i} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{l+m+mi}{3}\PYG{p}{):}
+    \PYG{n}{ax}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{o}{.}\PYG{n}{axvline}\PYG{p}{(}
+        \PYG{n}{x}\PYG{o}{=}\PYG{n}{t\PYGZus{}i\PYGZus{}m22}\PYG{p}{,}
+        \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{linestyle}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{linewidth}\PYG{o}{=}\PYG{l+m+mf}{1.5}\PYG{p}{,}
+        \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Ventana evento M 2.2\PYGZdq{}}\PYG{p}{)}
+    \PYG{n}{ax}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{o}{.}\PYG{n}{axvline}\PYG{p}{(}
+        \PYG{n}{x}\PYG{o}{=}\PYG{n}{t\PYGZus{}f\PYGZus{}m22}\PYG{p}{,}
+        \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}red\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{linestyle}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{linewidth}\PYG{o}{=}\PYG{l+m+mf}{1.5}\PYG{p}{)}
+
+\PYG{n}{ax}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{.}\PYG{n}{legend}\PYG{p}{(}\PYG{n}{loc}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}upper right\PYGZdq{}}\PYG{p}{,} \PYG{n}{framealpha}\PYG{o}{=}\PYG{l+m+mf}{0.85}\PYG{p}{)}
+
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{tight\PYGZus{}layout}\PYG{p}{()}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}espectrograma\PYGZus{}tarea2.png\PYGZdq{}}\PYG{p}{,} \PYG{n}{dpi}\PYG{o}{=}\PYG{l+m+mi}{600}\PYG{p}{)}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{show}\PYG{p}{()}
+\end{MintedVerbatim}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.26)  28 NOV 2026 17:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.26)  14 DEC 2026 20:40
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1011,7 +1011,7 @@ Package hyperref Info: Link coloring OFF on input line 96.
 \openout5 = `Tareas.out'.
 
 Package babel Info: Main language set to 'spanish'.
-<Imagenes/logo_dgeo.png, id=10, 192.72pt x 94.1919pt>
+<Imagenes/logo_dgeo.png, id=14, 192.72pt x 94.1919pt>
 File: Imagenes/logo_dgeo.png Graphic file (type png)
 <use Imagenes/logo_dgeo.png>
 Package pdftex.def Info: Imagenes/logo_dgeo.png  used on input line 105.
@@ -1046,7 +1046,7 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 10
  (C:\Users\Kaito\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-<Imagenes/escudo_udec.png, id=11, 451.6875pt x 451.6875pt>
+<Imagenes/escudo_udec.png, id=15, 451.6875pt x 451.6875pt>
 File: Imagenes/escudo_udec.png Graphic file (type png)
 <use Imagenes/escudo_udec.png>
 Package pdftex.def Info: Imagenes/escudo_udec.png  used on input line 109.
@@ -1060,13 +1060,15 @@ File: t1newtxtt.fd 2020/02/15 Font definitions for T1/newtxtt.
 )
 LaTeX Font Info:    Font shape `T1/newtxtt/m/n' will be
 (Font)              scaled to size 12.0pt on input line 157.
+LaTeX Font Info:    Font shape `T1/newtxtt/b/n' will be
+(Font)              scaled to size 12.0pt on input line 167.
 \pydata@fh@0=\write6
 \openout6 = `_8FA33A1F2BE10005D07FF40AD5C07833.data.minted'.
 
-runsystem(latexminted config  --timestamp 20261128171327 8FA33A1F2BE10005D07FF40AD5C07833)...executed.
+runsystem(latexminted config  --timestamp 20261214204058 8FA33A1F2BE10005D07FF40AD5C07833)...executed.
 
  (_8FA33A1F2BE10005D07FF40AD5C07833.config.minted)
-runsystem(latexminted cleanconfig  --timestamp 20261128171327 8FA33A1F2BE10005D07FF40AD5C07833)...executed.
+runsystem(latexminted cleanconfig  --timestamp 20261214204058 8FA33A1F2BE10005D07FF40AD5C07833)...executed.
 
  (_minted/friendly.style.minted) (_minted/3D725625BA16EDB93FF7774A189215BB.highlight.minted
 LaTeX Font Info:    Font shape `T1/newtxtt/m/n' will be
@@ -1094,13 +1096,13 @@ File: ts1newtxtt.fd 2024/03/03
 LaTeX Font Info:    Font shape `TS1/newtxtt/m/n' will be
 (Font)              scaled to size 10.0pt on input line 8.
 ) (_minted/default.style.minted) (_minted/AA5256EAAF9D4FC32B069B0DFFA8D6AB.highlight.minted)
-Overfull \hbox (46.99619pt too wide) in paragraph at lines 194--195
-[]\T1/ptm/m/n/12 Use \T1/newtxtt/m/n/12 client.get_stations \T1/ptm/m/n/12 for the sta-tion \T1/newtxtt/m/n/12 POHA \T1/ptm/m/n/12 to ob-tain the lo-ca-tion co-des (\T1/newtxtt/m/n/12 cha.location_code\T1/ptm/m/n/12 ),
+Overfull \hbox (59.36838pt too wide) in paragraph at lines 194--195
+[]\T1/ptm/b/n/12 Use \T1/newtxtt/b/n/12 client.get_stations \T1/ptm/b/n/12 for the sta-tion \T1/newtxtt/b/n/12 POHA \T1/ptm/b/n/12 to ob-tain the lo-ca-tion co-des (\T1/newtxtt/b/n/12 cha.location_code\T1/ptm/b/n/12 ),
  []
 
 
-Overfull \hbox (13.3981pt too wide) in paragraph at lines 194--195
-\T1/ptm/m/n/12 chan-nel co-des (\T1/newtxtt/m/n/12 cha.code\T1/ptm/m/n/12 ), sam-ple ra-tes (\T1/newtxtt/m/n/12 cha.sample_rate\T1/ptm/m/n/12 ), ins-tru-ment depths (\T1/newtxtt/m/n/12 cha.depth\T1/ptm/m/n/12 )
+Overfull \hbox (29.47786pt too wide) in paragraph at lines 194--195
+\T1/ptm/b/n/12 chan-nel co-des (\T1/newtxtt/b/n/12 cha.code\T1/ptm/b/n/12 ), sam-ple ra-tes (\T1/newtxtt/b/n/12 cha.sample_rate\T1/ptm/b/n/12 ), ins-tru-ment depths (\T1/newtxtt/b/n/12 cha.depth\T1/ptm/b/n/12 )
  []
 
 
@@ -1109,42 +1111,92 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has b
                    \relax 
 l.195 
        [1{C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newtxtt/txttAec.enc}{C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newtxtt/tcxAec.enc}] (_minted/6497DFDF48784C1119041249D33D4929.highlight.minted) [2] (_minted/9D5C9898C0B971B5FCA71DFB874CEBE8.highlight.minted) [3] (_minted/F3092F281935BE8386154130188F063D.highlight.minted)
-<waveforms_tarea1.png, id=49, 867.24pt x 650.43pt>
+<waveforms_tarea1.png, id=53, 867.24pt x 650.43pt>
 File: waveforms_tarea1.png Graphic file (type png)
 <use waveforms_tarea1.png>
 Package pdftex.def Info: waveforms_tarea1.png  used on input line 284.
 (pdftex.def)             Requested size: 422.77664pt x 317.08583pt.
  [4 <./waveforms_tarea1.png>] (_minted/1325A05E5023A70FC0F214099FC56E4B.highlight.minted [5])
-<trazas_acc_tarea1.png, id=62, 867.24pt x 650.43pt>
+<trazas_acc_tarea1.png, id=66, 867.24pt x 650.43pt>
 File: trazas_acc_tarea1.png Graphic file (type png)
 <use trazas_acc_tarea1.png>
 Package pdftex.def Info: trazas_acc_tarea1.png  used on input line 329.
 (pdftex.def)             Requested size: 399.29463pt x 299.46939pt.
  (_minted/7E2CD951178E1DA56D4399794F49B40B.highlight.minted [6 <./trazas_acc_tarea1.png>])
-<trazas_pg_tarea1.png, id=70, 867.24pt x 650.43pt>
+<trazas_pg_tarea1.png, id=74, 867.24pt x 650.43pt>
 File: trazas_pg_tarea1.png Graphic file (type png)
 <use trazas_pg_tarea1.png>
 Package pdftex.def Info: trazas_pg_tarea1.png  used on input line 360.
 (pdftex.def)             Requested size: 394.59248pt x 295.9461pt.
  [7 <./trazas_pg_tarea1.png>] (_minted/427657788DF6B5B2DB94C11D2CB0B906.highlight.minted) (_minted/95FAC83D72D3BCE81A4CD8AF32B66AC1.highlight.minted) (_minted/9928C1C02B76B38D5B7BEEB539041B8E.highlight.minted [8])
-<ruidoambiental_tarea1.png, id=83, 867.24pt x 650.43pt>
+<ruidoambiental_tarea1.png, id=87, 867.24pt x 650.43pt>
 File: ruidoambiental_tarea1.png Graphic file (type png)
 <use ruidoambiental_tarea1.png>
 Package pdftex.def Info: ruidoambiental_tarea1.png  used on input line 413.
-(pdftex.def)             Requested size: 422.77664pt x 317.08583pt.
+(pdftex.def)             Requested size: 399.29463pt x 299.46939pt.
  (_minted/1FCD69EB63A929DB7EE7B181A3BB1D79.highlight.minted [9 <./ruidoambiental_tarea1.png>])
-<señalprincipal_tarea1.png, id=91, 867.24pt x 650.43pt>
+<señalprincipal_tarea1.png, id=95, 867.24pt x 650.43pt>
 File: señalprincipal_tarea1.png Graphic file (type png)
 <use señalprincipal_tarea1.png>
 Package pdftex.def Info: señalprincipal_tarea1.png  used on input line 436.
-(pdftex.def)             Requested size: 422.77664pt x 317.08583pt.
+(pdftex.def)             Requested size: 399.29463pt x 299.46939pt.
  (_minted/35CCCA6612A385FB4F2EDBC66917CEA5.highlight.minted [10 <./señalprincipal_tarea1.png>] [11])
-<SNR_psd_tarea1.png, id=105, 714.9912pt x 639.5895pt>
+<SNR_psd_tarea1.png, id=109, 714.9912pt x 639.5895pt>
 File: SNR_psd_tarea1.png Graphic file (type png)
 <use SNR_psd_tarea1.png>
 Package pdftex.def Info: SNR_psd_tarea1.png  used on input line 507.
 (pdftex.def)             Requested size: 422.77664pt x 378.19383pt.
- [12 <./SNR_psd_tarea1.png>] [13] [14] [15] (Tareas.aux
+ [12 <./SNR_psd_tarea1.png>] [13] [14] (_minted/3AA7DE3362989CDF4C4CA8B6E24D1D0A.highlight.minted)
+<waveforms_tarea2.png, id=126, 867.24pt x 650.43pt>
+File: waveforms_tarea2.png Graphic file (type png)
+<use waveforms_tarea2.png>
+Package pdftex.def Info: waveforms_tarea2.png  used on input line 572.
+(pdftex.def)             Requested size: 399.29463pt x 299.46939pt.
+ [15]
+Overfull \hbox (0.81952pt too wide) in paragraph at lines 577--578
+[]\T1/ptm/m/n/12 Al ana-li-zar las for-mas de on-da re-cu-pe-ra-das pa-ra los tres ca-na-les (\T1/newtxtt/m/n/12 00.BHZ\T1/ptm/m/n/12 , \T1/newtxtt/m/n/12 10.BHZ \T1/ptm/m/n/12 y \T1/newtxtt/m/n/12 20.HNZ\T1/ptm/m/n/12 ),
+ []
+
+(_minted/BD2841C67C312B85D3C2B645746925FD.highlight.minted [16 <./waveforms_tarea2.png>] [17])
+<trazas_pg_tarea2.png, id=142, 867.24pt x 650.43pt>
+File: trazas_pg_tarea2.png Graphic file (type png)
+<use trazas_pg_tarea2.png>
+Package pdftex.def Info: trazas_pg_tarea2.png  used on input line 649.
+(pdftex.def)             Requested size: 399.29463pt x 299.46939pt.
+\openout6 = `_8FA33A1F2BE10005D07FF40AD5C07833.data.minted'.
+
+runsystem(latexminted highlight  --timestamp 20261214204058 8FA33A1F2BE10005D07FF40AD5C07833)...executed.
+
+ (_minted/E225D36649BB85BFDC6D531FFF8C3B90.highlight.minted [18 <./trazas_pg_tarea2.png>]) (_minted/71EB929298DCA6DCED49C3EE41FBE32E.highlight.minted)
+<ondaP_tarea2.png, id=151, 867.24pt x 650.43pt>
+File: ondaP_tarea2.png Graphic file (type png)
+<use ondaP_tarea2.png>
+Package pdftex.def Info: ondaP_tarea2.png  used on input line 687.
+(pdftex.def)             Requested size: 399.29463pt x 299.46939pt.
+ [19] (_minted/3C6C28F3430F580FF1063A209970D9F7.highlight.minted [20 <./ondaP_tarea2.png>] [21])
+<espectrograma_tarea2.png, id=167, 722.7pt x 867.24pt>
+File: espectrograma_tarea2.png Graphic file (type png)
+<use espectrograma_tarea2.png>
+Package pdftex.def Info: espectrograma_tarea2.png  used on input line 764.
+(pdftex.def)             Requested size: 399.29463pt x 479.1537pt.
+ [22]
+<espectrograma_tarea2_log.png, id=174, 722.7pt x 867.24pt>
+File: espectrograma_tarea2_log.png Graphic file (type png)
+<use espectrograma_tarea2_log.png>
+Package pdftex.def Info: espectrograma_tarea2_log.png  used on input line 773.
+(pdftex.def)             Requested size: 399.29463pt x 479.1537pt.
+ [23 <./espectrograma_tarea2.png>] [24 <./espectrograma_tarea2_log.png>] (_minted/F1B61C750F1F676E7C894604FD8057F4.highlight.minted [25] [26])
+<SNR_psd_tarea2.png, id=198, 714.9912pt x 639.5895pt>
+File: SNR_psd_tarea2.png Graphic file (type png)
+<use SNR_psd_tarea2.png>
+Package pdftex.def Info: SNR_psd_tarea2.png  used on input line 872.
+(pdftex.def)             Requested size: 399.29463pt x 357.19173pt.
+ [27 <./SNR_psd_tarea2.png>] [28]
+\openout6 = `_8FA33A1F2BE10005D07FF40AD5C07833.data.minted'.
+
+runsystem(latexminted clean  --timestamp 20261214204058 8FA33A1F2BE10005D07FF40AD5C07833)...executed.
+
+ (Tareas.aux
 LaTeX Info: Redefining \. on input line 12.
 LaTeX Info: Redefining \% on input line 12.
 )
@@ -1153,20 +1205,20 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `Tareas.out' has not changed.
-(rerunfilecheck)             Checksum: 650677E2ACE7DE7B32B5F1A66DE696CE;81.
+(rerunfilecheck)             Checksum: D60873267208240A70969DC79ED54933;162.
  ) 
 Here is how much of TeX's memory you used:
- 36833 strings out of 467310
- 781823 string characters out of 5402813
- 1284481 words of memory out of 5000000
- 65620 multiletter control sequences out of 15000+600000
- 694858 words of font info for 153 fonts, out of 8000000 for 9000
+ 37002 strings out of 467310
+ 787528 string characters out of 5402813
+ 1287907 words of memory out of 5000000
+ 65747 multiletter control sequences out of 15000+600000
+ 697038 words of font info for 157 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,11n,104p,1942b,1986s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,11n,104p,1846b,2013s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtxtt/newtcxtt.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtxtt/newtxbtt.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtxtt/newtxtt.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtxtt/newtxtt.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Kaito/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Tareas.pdf (16 pages, 9517935 bytes).
+Output written on Tareas.pdf (29 pages, 18597672 bytes).
 PDF statistics:
- 186 PDF objects out of 1000 (max. 8388607)
- 27 named destinations out of 1000 (max. 500000)
- 61 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 277 PDF objects out of 1000 (max. 8388607)
+ 48 named destinations out of 1000 (max. 500000)
+ 99 words of extra memory for PDF output out of 10000 (max. 10000000)
 

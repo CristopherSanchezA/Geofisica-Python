@@ -137,7 +137,7 @@ DEPARTAMENTO DE GEOFÍSICA\par}
 
 {\small
 \begin{tabular}[t]{@{}l@{\hspace{0.5em}}l@{}}
-PROFESORES: & MARÍA CALISTO BURGOS \\
+PROFESORES: & IGNACIA CALISTO BURGOS \\
             & MATTHEW ROBERT MILLER \\[0.4em]
 AYUDANTE:   & MARCELO CÁRDENAS CONTARDO
 \end{tabular}\par}
@@ -164,7 +164,7 @@ This homework focuses on the seismic station \texttt{POHA} (network code \texttt
 Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Hawaii_earthquake}
 
 \begin{enumerate}
-    \item[(a)] What are this event's magnitude and the \texttt{UTCDateTime} for this event's origin time? What is the approximate distance between the epicenter and the station \texttt{POHA}?
+    \item[(a)] \textbf{What are this event's magnitude and the \texttt{UTCDateTime} for this event's origin time? What is the approximate distance between the epicenter and the station \texttt{POHA}?}
 
     De acuerdo a la información recabada por el \cite{usgs2018}, la magnitud del evento según la escala de magnitud de momento fue de $Mw \,\, 6.9$ y la hora de origen del evento se registró el 04 de mayo de 2018 a las 22:32:54 UTC.
 
@@ -172,7 +172,7 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
 
     Usando una función de la librería \textbf{Obspy} (gps2dist\_azimuth), la cual calcula la distancia geodésica sobre el elipsoide de referencia \textbf{WGS84} a partir de las coordenadas geográficas (latitud, longitud) de ambos puntos, obteniendo de esa forma la distancia en kilómetros (junto con el acimut y contraacimut).
 
-    Al aplicar los valores de las ubicaciones anteriormente mostradas en el siguiente bloque de código, este nos entrega una distancia entre el epicentro del terremoto y la estación POHA de aproximadamente $74.10\, [\mathrm{km}]$. Al comparar este resultado con el registrado en \url{https://earthquake.usgs.gov/earthquakes/eventpage/hv70116556/origin/phase}, notamos que nos muestra una distancia de $0.67\degree$, lo que equivale a $74.50\,[\mathrm{km}]$ al usar otra función de la librería (degrees2kilometers), tal como se muestra a continuación:
+    Al aplicar los valores de las ubicaciones anteriormente mostradas en el siguiente bloque de código, este nos entrega una distancia entre el epicentro del terremoto y la estación POHA de aproximadamente $74.10\, [\mathrm{km}]$. Al comparar este resultado con el registrado en \cite{usgs2018_phase}, notamos que nos muestra una distancia de $0.67\degree$, lo que equivale a $74.50\,[\mathrm{km}]$ al usar otra función de la librería (degrees2kilometers), tal como se muestra a continuación:
     
     \begin{minted}{python}
         import obspy
@@ -191,7 +191,7 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
         Distancia USGS (0.67°): 74.50 km
     \end{minted}
 
-    \item[(b)] Use \texttt{client.get\_stations} for the station \texttt{POHA} to obtain the location codes (\texttt{cha.location\_code}), channel codes (\texttt{cha.code}), sample rates (\texttt{cha.sample\_rate}), instrument depths (\texttt{cha.depth}) and sensors (\texttt{cha.sensor}) for these three channels recording at this time. Why are there two \texttt{BHZ} channels located at different depths?
+    \item[(b)] \textbf{Use \texttt{client.get\_stations} for the station \texttt{POHA} to obtain the location codes (\texttt{cha.location\_code}), channel codes (\texttt{cha.code}), sample rates (\texttt{cha.sample\_rate}), instrument depths (\texttt{cha.depth}) and sensors (\texttt{cha.sensor}) for these three channels recording at this time. Why are there two \texttt{BHZ} channels located at different depths?}
     
     \begin{minted}{python}
         from obspy import UTCDateTime
@@ -262,7 +262,7 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
 
     Por otro lado, al usar frecuencias de muestreo más altas ($40\ [\mathrm{Hz}]$ y $100\ [\mathrm{Hz}]$) (pequeños períodos) podemos observar señales de alta frecuencia típicas de eventos en el campo cercano ya que suelen conservar gran parte de su energía producto de la poca atenuación que han tenido en el medio que viajan, mientras que tasas de muestreo más bajas ($20\ [\mathrm{Hz}]$) es suficiente para capturar ondas de mayor período asociadas principalmente a eventos más distantes (telesismos). La idea de colocar un segundo sensor para el canal BHZ en un pozo a $80$ metros de profundidad surge de querer registrar señales más "puras" que no estén muy distorsionadas por las señales de ruido que sí se registran en la superficie y en los primeros metros de profundidad. Además de tener un sensor de respaldo (en la superficie) en caso de que la estación bajo tierra falle y no registre los datos, de esa forma se dispone del sensor en superficie cubriendo la pérdida de los datos y dando fidelidad a lo registrado.
 
-    \item[(c)] Use \texttt{client.get\_waveforms} to obtain the waveforms for these three channels, starting from the event origin time and continuing for 10 minutes. Plot the waveforms of these three channels.
+    \item[(c)] \textbf{Use \texttt{client.get\_waveforms} to obtain the waveforms for these three channels, starting from the event origin time and continuing for 10 minutes. Plot the waveforms of these three channels.}
     
     \begin{minted}{python}
         from obspy import UTCDateTime
@@ -286,9 +286,9 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
             \label{fig:waveforms_t1}
     \end{figure}
 
-    Una vez obtenidas las formas de la onda para cada canal en la figura \ref{fig:waveforms_t1}, teniendo la representación para el canal BHZ a $80$ metros de profundidad, al igual que BHZ y HNZ en la superficie de la estación. Notamos en el primer canal (00.BHZ) una variación instantánea de un valor máximo a uno mínimo teniendo en ambos extremos señales de saturación (clipping) producto de la magnitud de la energía de la onda recibida y el hecho de estar en el campo cercano a la fuente, además de observar una posterior recentralización de la masa tras haberse saturado producto del terremoto. En el segundo canal (10.BHZ), notamos un efecto de saturación muy agresivo desde el inicio de la onda P registrada, que se extiende por casi toda la duración del evento obtenido, hasta que finalmente el instrumento deja de registrar, estos datos, al igual que los obtenidos en el anterior canal, resultan inutilizables debido al efecto del clipping (saturación) que registran ya que hacen que no se vea reflejado el verdadero movimiento de la onda incidente en el sensor. Finalmente, con el último canal (20.HNZ), notamos que durante la duración del evento principal, se registran al menos 3 tipos de ondas, correspondientes a la onda P (la primera en llegar), la onda S (primer registro de gran amplitud) y posteriormente la onda de superficie que provoca el tercer peak en el registro. Adicionalmente, se registran al menos 5 réplicas (aftershocks) posteriores al terremoto, con una amplitud considerablemente menor al evento principal, y un corte en el tiempo de registro de los datos de al menos medio minuto, para este último, no se le atribuye una razón específica.
+    Una vez obtenidas las formas de la onda para cada canal en la figura \ref{fig:waveforms_t1}, teniendo la representación para el canal BHZ a $80$ metros de profundidad, al igual que BHZ y HNZ en la superficie de la estación. Notamos en el primer canal (00.BHZ) una variación instantánea de un valor máximo a uno mínimo teniendo en ambos extremos señales de saturación (clipping) producto de la magnitud de la energía de la onda recibida y el hecho de estar en el campo cercano a la fuente, además de observar una posterior recentralización de la masa tras haberse saturado producto del terremoto. En el segundo canal (10.BHZ), notamos un efecto de saturación muy agresivo desde el inicio de la onda P registrada, que se extiende por casi toda la duración del evento obtenido, hasta que finalmente el instrumento deja de registrar, estos datos, al igual que los obtenidos en el anterior canal, resultan inutilizables debido al efecto del clipping (saturación) que registran ya que hacen que no se vea reflejado el verdadero movimiento de la onda incidente en el sensor. Finalmente, con el último canal (20.HNZ), notamos que durante la duración del evento principal, se registran al menos 3 tipos de ondas, correspondientes a la onda P (la primera en llegar), la onda S (primer registro de gran amplitud) y posteriormente la onda de superficie que provoca el tercer peak en el registro. Adicionalmente, se registran al menos 4 réplicas (aftershocks) posteriores al terremoto, con una amplitud considerablemente menor al evento principal, y un corte en el tiempo de registro de los datos de al menos medio minuto, para este último, no se le atribuye una razón específica.
     
-    \item[(d)] Use the instrument responses of these channels to convert the waveform data to units of acceleration and estimate the maximum accelerations recorded on these channels as a \% of $g$.
+    \item[(d)] \textbf{Use the instrument responses of these channels to convert the waveform data to units of acceleration and estimate the maximum accelerations recorded on these channels as a \% of $g$.}
     
     Primero, a modo de comentario antes de mostrar el código, anteriormente se mencionó que los canales BHZ a distintas profundidades miden velocidad ($\mathrm{ms^{-1}}$) y lo registran en cuentas digitales, mientras que el canal HNZ mide aceleración ($\mathrm{ms^{-2}}$) y registra esto en cuentas digitales también. Sin embargo, al usar los polos y ceros obtenidos a través de \textbf{Wilber3}, estos transforman las cuentas digitales a metros [$\mathrm{m}$], por lo que los datos de cada sensor se deben diferenciar dos veces sin importar si el instrumento medía velocidad o aceleración para poder pasar de metros a la aceleración correspondiente para cada caso.
 
@@ -383,11 +383,11 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
         Aceleración máxima registrada como %g para HNZ en superficie es: 3.17%
     \end{minted}
 
-    \item[(e)] Visually estimate the signal:noise ratio of the time series data for the three channels. (It will be necessary to zoom in on the ambient noise part of the signal before the seismic waves arrive to estimate its amplitude).
+    \item[(e)] \textbf{Visually estimate the signal:noise ratio of the time series data for the three channels. (It will be necessary to zoom in on the ambient noise part of the signal before the seismic waves arrive to estimate its amplitude).}
     
-    Lo que vamos a hacer será recortar la señal y terminarla en el instante en que llega la primera onda P a la estación, de esa forma nos queda un registro únicamente del ruido ambiental. Además, vamos a recortar también toda la señal en su componente únicamente principal, hasta antes del primer aftershock (réplica).
+    Lo que vamos a hacer será recortar la señal y terminarla en el instante en que llega la primera onda P a la estación, de esa forma nos queda un registro únicamente del ruido ambiental. A continuación, vamos a recortar toda la señal posterior a la onda P hasta antes del primer aftershock (réplica), de esa manera obtenemos la señal principal del evento que concentra la mayor cantidad de energía liberada.
 
-    Definimos nuevos datos recortando tiempos para ambos casos, según la información recopilada
+    Una vez definidos las ventanas de tiempo del evento, según la información recopilada
     en Wilber3 la onda P llegó con un desfase de 13 segundos desde el inicio del evento (22:33:07),
     mientras que la onda S llegó con un desfase de 22 segundos.Pero,
     la USGS declara un tiempo de arribo de la onda P de unos 11.8 segundos desde el inicio del evento,
@@ -410,12 +410,12 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
 
     \begin{figure}[H]
     \centering
-        \includegraphics[width=0.9\textwidth]{ruidoambiental_tarea1.png}
+        \includegraphics[width=0.85\textwidth]{ruidoambiental_tarea1.png}
         \caption{Ruido ambiental e instrumental por la estación IU.POHA para los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} en el instante anterior a la llegada de la onda P}
         \label{fig:noise_t1}
     \end{figure}
 
-    Ahora, se reusa este código modificando el tiempo inicial para obtener la señal principal, tal como se observa a continuación.
+    Ahora, se vuelve a emplear este código redefiniendo el tiempo inicial para obtener la señal principal, tal como se observa a continuación.
 
     \begin{minted}{python}
         from obspy import UTCDateTime
@@ -433,7 +433,7 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
 
     \begin{figure}[H]
     \centering
-        \includegraphics[width=0.9\textwidth]{señalprincipal_tarea1.png}
+        \includegraphics[width=0.85\textwidth]{señalprincipal_tarea1.png}
         \caption{Señal principal registrada por la estación IU.POHA para los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} en el instante de la llegada de la onda P y antes de la primera réplica}
         \label{fig:signal_t1}
     \end{figure}
@@ -509,7 +509,7 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
         \label{fig:psd_t1}
     \end{figure}
 
-    \item[(f)] Comment on the waveforms of the channels \texttt{00} and \texttt{10} and speculate on the reasons for any observable differences.
+    \item[(f)] \textbf{Comment on the waveforms of the channels \texttt{00} and \texttt{10} and speculate on the reasons for any observable differences.}
     
     Uno de los aspectos más importantes a destacar es la diferencia evidente entre la relación señal-ruido (SNR) del mismo tipo de sensor (BHZ) pero instalado a distintas profundidades. El canal que registra a $80\ [\mathrm{m}]$ de profundidad (\texttt{00.BHZ}) presenta datos de ruido más ``suaves'', destacando una componente principal de largo período alrededor de los $\sim 6\ [\mathrm{s}]$, la cual pertenece a los microsismos secundarios producto de la superposición no lineal de ondas oceánicas de igual período viajando en direcciones opuestas (dado que se utilizaron $\sim 12\ [\mathrm{s}]$ de muestreo previo, esta señal no puede estar relacionada con el peak microsísmico oceánico primario, ya que este ocurre alrededor de los $14\ [\mathrm{s}]$). Por otro lado, el canal que registra en superficie (\texttt{10.BHZ}) también exhibe esta componente principal en la forma de onda del ruido; sin embargo, se aprecia además una superposición de varias ondas de alta frecuencia (pequeños períodos) que la acompañan, las cuales pueden estar asociadas al viento (fricción sobre el terreno o vibración de la vegetación) o a la actividad antrópica (caminos, tráfico vehicular, entre otros).
 
@@ -522,27 +522,374 @@ Firstly, we will focus on this event: \url{https://en.wikipedia.org/wiki/2018_Ha
 
     \newpage
 
-    \item[(g)] Explain the differences between the waveforms recorded by the seismometers and the accelerometer and the peak accelerations recorded. Which instrument is more useful for recording this event?
+    \item[(g)] \textbf{Explain the differences between the waveforms recorded by the seismometers and the accelerometer and the peak accelerations recorded. Which instrument is more useful for recording this event?}
     
-    Una de las principales diferencias, y a la vez de las más importantes, es que los sismómetros (que medían velocidad) sufrieron los efectos del clipping (saturación), obteniendo datos no representativos del evento, sino que estos representan una cota muy inferior dada por la limitación física del instrumento que impide registrar la verdadera forma de la señal. Sin embargo, esto no ocurrió para el acelerómetro. \textbf{¿Por qué?} Un detalle clave para poder explicar esto es revisar el orden de magnitud de las cuentas digitales que cada sensor estaba registrando: notamos que los dos sismómetros que miden velocidad alcanzan un orden de $10^7$ cuando ocurre el clipping, mientras que el acelerómetro registra cuentas digitales con un orden de hasta $10^5$. Es decir, el acelerómetro es un mejor instrumento para medir eventos grandes en el campo cercano producto de que logra registrar sin saturación las ondas de cuerpo que llegan a la estación y este mismo está diseñado para movimientos fuertes usando una menor ganancia instrumental (a pesar de registrar un movimiento fuerte, las cuentas digitales que genera no son tan grandes en comparación con otros instrumentos). Sin embargo, es importante hacer una observación a los gráficos PSD obtenidos: notamos que la relación señal-ruido del acelerómetro tiene un valor menor que el sismómetro en el pozo pero ligeramente mayor que el ubicado en superficie. Esto significa que, si bien el instrumento sirve para poder captar estos eventos sin saturarse, el ruido ambiental y el propio ruido instrumental (altas frecuencias) juegan un papel más relevante, haciendo que la señal tenga una componente de ruido más notoria y que implique un poco más de trabajo tratar de reducirla al mínimo a través de distintos filtros.
+    Una de las principales diferencias, y a la vez de las más importantes, es que los sismómetros (que medían velocidad) sufrieron los efectos del clipping (saturación); debido a esto, sus registros no son representativos del evento real, sino que constituyen apenas una cota inferior impuesta por la limitación física del instrumento. Este comportamiento contrasta con el del acelerómetro, que logró capturar sin saturarse las ondas de cuerpo incidentes en campo cercano debido a que está diseñado para movimientos fuertes mediante una menor ganancia instrumental. Esta diferencia se observa directamente al comparar el orden de magnitud de las cuentas digitales registradas: mientras ambos sismómetros alcanzaron un tope del orden de $10^7$ cuentas al saturarse, el acelerómetro operó con valores máximos del orden de $10^5$ cuentas, manteniéndose lejos de su umbral de saturación. No obstante, al observar los gráficos de PSD se aprecia la parte "negativa" de esta menor ganancia: la relación señal-ruido del acelerómetro resulta inferior a la del sismómetro en el pozo y apenas ligeramente superior a la del sensor en superficie. Esto indica que, si bien el acelerómetro evita la saturación frente a sismos grandes, el ruido ambiental y el propio ruido instrumental en altas frecuencias adquieren un peso más notorio, exigiendo un mayor trabajo de filtrado para aislar limpiamente la señal.
 
-    Por otro lado, al analizar el gráfico en el cual se visualizan las aceleraciones obtenidas para cada sensor después de haber sustraído la respuesta instrumental y haber aplicado un prefiltrado a los datos, podemos observar que mientras el acelerómetro marca una aceleración máxima de $\sim 3\%\ [g]$, los otros sismómetros marcan $\sim 0.43\text{--}0.45\%\ [g]$, otro caso en el que el clipping impide ver la verdadera aceleración que causó el arribo de ondas a la estación y evidencia un ``techo'' o cota de saturación del sensor.
+    Por otro lado, al analizar el gráfico de aceleraciones obtenido tras remover la respuesta instrumental y aplicar el prefiltrado a los datos, se observa que mientras el acelerómetro registra una aceleración máxima de $\sim 3\%\ [g]$, ambos sismómetros marcan $\sim 0.43\text{--}0.45\%\ [g]$, evidenciando nuevamente cómo el clipping impone un ``techo'' o cota artificial que impide recuperar la verdadera aceleración del terreno.
 
-    En conclusión, es evidente que para este caso en particular, si queremos obtener un verdadero registro y una posterior caracterización de las ondas incidentes en este campo cercano, el acelerómetro es superior a los otros sensores analizados y el más útil, ya que es el único capaz de capturar todo el evento, registrar las aceleraciones máximas de este y no saturarse en ningún momento por la magnitud de las ondas.
+    En conclusión, es evidente que para este caso en particular, si se busca obtener un registro ''real'' y poder caracterizar adecuadamente las ondas incidentes en campo cercano, el acelerómetro es superior a los otros sensores analizados y a su vez, resulta el instrumento más útil, ya que es el único capaz de capturar todo el evento y registrar sus aceleraciones máximas sin saturarse en ningún momento.
 
 \end{enumerate}
 
 \newpage
 
+\section{Tarea 2}
+
+Now, we will focus on an event which is an aftershock of the $M_w\ 6.9$ mainshock. The accelerometer starts its recording at a \texttt{UTCDateTime} of \texttt{2018-05-05T04:15:00}. This event has a magnitude of $3.3$ at an approximate epicentral distance of $60\ [\mathrm{km}]$.
+
+\begin{enumerate}
+    \item[(a)] \textbf{Obtain the waveforms for this second event on the same three channels as before, starting at \texttt{2018-05-05T04:15:00}, 5 minutes of data, and plot them. Identify the P and S wave arrivals.}
+
+    Para esta segunda parte, nos centramos en una réplica del evento principal, este ocurrió a las 04:15:00 UTC del 5 de mayo de 2018 (alrededor de 5 horas y 45 minutos posterior al terremoto analizado en la parte anterior), con una magnitud de $3.3$ y a una distancia epicentral aproximada de $60\ [\mathrm{km}]$. Se obtienen los datos de los tres canales previamente analizados, para un tiempo de registro de 5 minutos continuos de la estación.
+
+    \begin{minted}{python}
+        from obspy import UTCDateTime
+        from obspy.clients.fdsn import Client
+
+        client = Client("IRIS")
+
+        t_i = UTCDateTime("2018-05-05T04:15:00")
+        t_f = t_i + 300  # 5 minutos (300 segundos)
+
+        st = client.get_waveforms(
+            network="IU",
+            station="POHA",
+            location="00,10,20",
+            channel="BHZ,HNZ",
+            starttime=t_i,
+            endtime=t_f,
+        )
+
+        out1 = st.plot(equal_scale=False, size=(1200, 900), number_of_ticks=5, show_y_UTC_label=True)
+        out1.savefig("waveforms_tarea2.png", dpi=600)
+    \end{minted}
+
+    Obteniendo de esta forma la figura \ref{fig:waveforms_t2}.
+
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=0.85\textwidth]{waveforms_tarea2.png}
+            \caption{Formas de ondas registradas en la estación IU.POHA para los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} durante 5 minutos desde el tiempo de origen del aftershock.}
+            \label{fig:waveforms_t2}
+    \end{figure}
+
+    Al analizar las formas de onda recuperadas para los tres canales (\texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ}), es posible identificar claramente la llegada de la onda P alrededor de 04:17:02 UTC, esta corresponde a la primera señal de energía con una amplitud considerable desde el inicio del registro. Posteriormente, se observa la llegada de la onda S alrededor de las 04:17:10 UTC, la cual se caracteriza por un aumento significativo en la amplitud de la señal, ya que esta onda es la que transporta la mayor cantidad de energía del evento sísmico. Adicionalmente, a modo de comentario, la diferencia de tiempo entre las ondas P y S fueron aproximadas viendo los gráficos de las formas de ondas y del dato de la distancia epicentral ($60\ [\mathrm{km}]$), asumiendo la regla de que la diferencia de tiempo entre la onda P y S multiplicado por $8\ [\mathrm{km/s}]$ da como resultado una distancia epicentral aproximada.
+
+    \item[(b)] \textbf{Estimate the maximum accelerations recorded on these channels as a \% of $g$.}
+
+    Siguiendo un procedimiento similar al de la parte anterior, se procede a remover la respuesta instrumental de los tres canales y convertir los datos a aceleración en unidades de $\%g$. Además, se calcula la aceleración máxima registrada en cada canal y se imprime en pantalla considerando 3 decimales debido a la magnitud baja del evento para poder observar de mejor manera las diferencias de los valores.
+
+    \begin{minted}{python}
+        import obspy
+        from obspy.io.sac.sacpz import attach_paz
+        from obspy import UTCDateTime
+        from obspy.clients.fdsn import Client
+        import matplotlib.ticker as mtick
+        import numpy as np
+
+        client = Client("IRIS")
+
+        t_i = UTCDateTime("2018-05-05T04:15:00")
+        t_f = t_i + 300  # 5 minutos (300 segundos)
+
+        st = client.get_waveforms(
+            network="IU",
+            station="POHA",
+            location="00,10,20",
+            channel="BHZ,HNZ",
+            starttime=t_i,
+            endtime=t_f,
+        )
+
+        tr_00 = st.select(location="00")[0].copy()
+        attach_paz(tr_00, paz_file="SACPZ.IU.POHA.00.BHZ")
+        tr_00.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_00.simulate(paz_remove=tr_00.stats.paz, pre_filt=(0.001, 0.01, 8, 10)).differentiate().differentiate()
+
+        tr_10 = st.select(location="10")[0].copy()
+        attach_paz(tr_10, paz_file="SACPZ.IU.POHA.10.BHZ")
+        tr_10.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_10.simulate(paz_remove=tr_10.stats.paz, pre_filt=(0.001, 0.01, 8, 10)).differentiate().differentiate()
+
+        tr_20 = st.select(location="20")[0].copy()
+        attach_paz(tr_20, paz_file="SACPZ.IU.POHA.20.HNZ")
+        tr_20.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_20.simulate(paz_remove=tr_20.stats.paz, pre_filt=(0.001, 0.01, 8, 10)).differentiate().differentiate()
+
+        tr_00g = tr_00.copy()
+        tr_10g = tr_10.copy()
+        tr_20g = tr_20.copy()
+
+        tr_00g.data = (tr_00.data / 9.81) * 100  # Convertir a %g
+        tr_10g.data = (tr_10.data / 9.81) * 100  # Convertir a %g
+        tr_20g.data = (tr_20.data / 9.81) * 100  # Convertir a %g
+        st_g = obspy.Stream([tr_00g, tr_10g, tr_20g])
+        out_tg = st_g.plot(equal_scale=False, size=(1200, 900), number_of_ticks=5, show_y_UTC_label=True, show=False)
+
+        for ax in out_tg.axes:
+            ax.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=3))
+            ax.set_ylabel("Aceleración (%g)")
+            
+        out_tg.savefig("trazas_pg_tarea2.png", dpi=600)
+        display(out_tg)
+
+        amax0 = np.abs(np.max(tr_00g.data))
+        print(f"Aceleración máxima registrada como %g para BHZ en el pozo es: {amax0:.3f}%")
+        amax1 = np.abs(np.max(tr_10g.data))
+        print(f"Aceleración máxima registrada como %g para BHZ en superficie es: {amax1:.3f}%")
+        amax2 = np.abs(np.max(tr_20g.data))
+        print(f"Aceleración máxima registrada como %g para HNZ en superficie es: {amax2:.3f}%")
+    \end{minted}
+
+    Obteniendo de esta manera la figura \ref{fig:tr_pg_t2} y los valores de aceleración máxima en cada canal.
+
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=0.85\textwidth]{trazas_pg_tarea2.png}
+            \caption{Aceleraciones como un porcentaje de g percibidas por la estación IU.POHA para los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} durante el aftershock de magnitud 3.3}
+            \label{fig:tr_pg_t2}
+    \end{figure}
+
+    \begin{minted}{text}
+        Aceleración máxima registrada como %g para BHZ en el pozo es: 0.004%
+        Aceleración máxima registrada como %g para BHZ en superficie es: 0.015%
+        Aceleración máxima registrada como %g para HNZ en superficie es: 0.046%
+    \end{minted}
+
+    \item[(c)] \textbf{Zoom on the first few seconds of the P wave and estimate which instrument is better for recording this initial arrival.}
+
+    \begin{minted}{python}
+        from obspy import UTCDateTime
+        import obspy
+
+        t_i = UTCDateTime("2018-05-05T04:17:02")
+        t_f = t_i + 8  # Llegada de la onda P + 8 segundos (antes de la onda S)
+
+        st_Pwave = st.slice(starttime=t_i, endtime=t_f)
+
+        tr_00_P = st_Pwave.select(location="00")[0].copy()
+        tr_00_P.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_10_P = st_Pwave.select(location="10")[0].copy()
+        tr_10_P.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_20_P = st_Pwave.select(location="20")[0].copy()
+        tr_20_P.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+
+        st_P = obspy.Stream([tr_00_P, tr_10_P, tr_20_P])
+        out_P = st_P.plot(equal_scale=False, size=(1200, 900), number_of_ticks=5, show_y_UTC_label=True, show=True)
+        out_P.savefig("ondaP_tarea2.png", dpi=600)
+    \end{minted}
+
+    Obteniendo de esta manera la figura \ref{fig:ondaP_t2}.
+
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=0.85\textwidth]{ondaP_tarea2.png}
+            \caption{Zoom en los primeros segundos de la llegada de la onda P del aftershock de magnitud 3.3 registrado por la estación IU.POHA para los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ}}
+            \label{fig:ondaP_t2}
+    \end{figure}
+
+    Al observar las distintas formas de onda de cada canal, se puede notar que el canal \texttt{20.HNZ} (acelerómetro) presenta una señal más clara y definida en comparación con los demás canales, esto se debe principalmente a su alta tasa de muestreo (100 Hz), lo que permite capturar mejor las frecuencias altas presentes en la onda P incidente. En contraste, si bien el canal \texttt{10.BHZ} también registra la onda P con una buena definición, la señal es menos clara que en el canal \texttt{20.HNZ}. Por esto mismo, el canal \texttt{00.BHZ} al tener una tasa de muestreo más baja, no captura tan bien las frecuencias altas y por ello no permite observar claramente la onda P. Por lo tanto, se puede concluir que el acelerómetro es el instrumento más adecuado para registrar esta primera llegada de la onda P.
+
+    \item[(d)] \textbf{Produce a spectrogram of the data to identify a smaller event arriving before the clearly visible arrival. This smaller event has a magnitude of 2.2. Are all three recordings capable of recording the full frequency range of the seismic signal? Explain your answer.}
+
+    Para esta vamos a hacer algo interesante, vamos a generar un espectrograma de los tres canales para poder identificar el evento pequeño mencionado, el cual tiene una magnitud de $2.2$. Este evento ocurre antes de la llegada de la onda P del aftershock de magnitud $3.3$. Lo interesante del espectrograma a generar es que serán dos, uno con la escala logarítmica y otro con la escala lineal de frecuencias, siendo limitada para cada canal según su frecuencia de Nyquist. Esto nos permitirá observar de mejor manera la señal del evento pequeño y analizar si los tres canales son capaces de registrar el rango completo de frecuencias del evento sísmico.
+    
+    \begin{minted}{python}
+        from obspy import UTCDateTime
+        from obspy.clients.fdsn import Client
+        import matplotlib.pyplot as plt
+
+        client = Client("IRIS")
+
+        t_i = UTCDateTime("2018-05-05T04:15:00")
+        t_f = t_i + 120  # 2 minutos (antes de la llegada de la onda P)
+
+        st = client.get_waveforms(
+            network="IU",
+            station="POHA",
+            location="00,10,20",
+            channel="BHZ,HNZ",
+            starttime=t_i,
+            endtime=t_f,)
+
+        fig, ax = plt.subplots(nrows=3, ncols=1, figsize=(10, 12), sharex=True)
+
+        tr_00 = st.select(location="00")[0].copy()
+        tr_00.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_00.spectrogram(axes=ax[0], wlen=2.0, per_lap=0.9, dbscale=True, log=False, show=False)
+        ax[0].set_title("IU.POHA.00.BHZ (fs = 20 Hz)")
+        ax[0].set_ylabel("Frecuencia (Hz)")
+
+        tr_10 = st.select(location="10")[0].copy()
+        tr_10.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_10.spectrogram(axes=ax[1], wlen=2.0, per_lap=0.9, dbscale=True, log=False, show=False)
+        ax[1].set_title("IU.POHA.10.BHZ (fs = 40 Hz)")
+        ax[1].set_ylabel("Frecuencia (Hz)")
+
+        tr_20 = st.select(location="20")[0].copy()
+        tr_20.detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+        tr_20.spectrogram(axes=ax[2], wlen=2.0, per_lap=0.9, dbscale=True, log=False, show=False)
+        ax[2].set_title("IU.POHA.20.HNZ (fs = 100 Hz)")
+        ax[2].set_ylabel("Frecuencia (Hz)")
+        ax[2].set_xlabel("Tiempo desde 2018-05-05T04:15:00 UTC (s)")
+
+        t_i_m22 = 64  # ~04:16:04 UTC (inicio arribo P)
+        t_f_m22 = 84  # ~04:16:24 UTC (fin de la coda principal)
+
+        for i in range(3):
+            ax[i].axvline(
+                x=t_i_m22,
+                color="red",
+                linestyle="--",
+                linewidth=1.5,
+                label="Ventana evento M 2.2")
+            ax[i].axvline(
+                x=t_f_m22,
+                color="red",
+                linestyle="--",
+                linewidth=1.5)
+
+        ax[0].legend(loc="upper right", framealpha=0.85)
+            
+        plt.tight_layout()
+        plt.savefig("espectrograma_tarea2.png", dpi=600)
+        plt.show()
+    \end{minted}
+
+    Obteniendo de esta manera la figura \ref{fig:espectrograma_t2_lineal}. 
+
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=0.85\textwidth]{espectrograma_tarea2.png}
+            \caption{Espectrograma de los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} de la estación IU.POHA durante 2 minutos desde el tiempo de origen del aftershock, mostrando la llegada del evento de magnitud 2.2 antes de la onda P del evento principal, con escala lineal en frecuencia.}
+            \label{fig:espectrograma_t2_lineal}
+    \end{figure}
+
+    Cambiando en el código la escala de frecuencia a logarítmica, se obtiene la figura \ref{fig:espectrograma_t2_log}.
+
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=0.85\textwidth]{espectrograma_tarea2_log.png}
+            \caption{Espectrograma de los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} de la estación IU.POHA durante 2 minutos desde el tiempo de origen del aftershock, mostrando la llegada del evento de magnitud 2.2 antes de la onda P del evento principal, con escala logarítmica en frecuencia.}
+            \label{fig:espectrograma_t2_log}
+    \end{figure}
+
+    Una vez ya obtenido ambos espectrogramas e identificando el inicio y final del evento mediante estas líneas verticales rojas las cuales fueron puestas en base al resultado del propio espectrograma y a la visualización de las formas de onda. Es interesante notar que en la figura \ref{fig:espectrograma_t2_lineal} se puede observar claramente la llegada del evento de magnitud $2.2$ principalmente en el canal \texttt{00.BHZ}, esto debido al ruido de baja frecuencia que presenta este canal y que permite destacar la señal del evento pequeño debido a que este tiene frecuencias ligeramente más altas que el ruido ambiental. Por otro lado, en el canal \texttt{10.BHZ} también se logra identificar de manera rápida la llegada de la onda P y S de este evento de baja magnitud, sin embargo, presenta mayor ruido de alta frecuencia por lo que no es tan claro visualizar esto a diferencia del canal anterior. Por último, el canal \texttt{20.HNZ} presenta demasiado ruido de alta frecuencia, siendo solo posible (y con buen ojo) identificar la llegada de la onda S, pero no la onda P.
+
+    Al analizar ahora el espectrograma con escala logarítmica en frecuencia (figura \ref{fig:espectrograma_t2_log}), se puede observar que el canal \texttt{00.BHZ} sigue siendo el que mejor registra la señal del evento de magnitud $2.2$, mientras que los canales \texttt{10.BHZ} y \texttt{20.HNZ} presentan un ruido de alta frecuencia que dificulta la identificación de la señal del evento pequeño, sin embargo, con esta escala visualmente es posible identificar la onda P y S de mejor manera que la escala lineal usada anteriormente. Esto indica que si bien los 3 canales objetivamente registran el evento de magnitud $2.2$, la calidad de la señal es mejor en el canal \texttt{00.BHZ} debido a su menor ruido de alta frecuencia.
+
+    \item[(e)] \textbf{Filter the data to try to improve the signal:noise ratio of this smaller event.}
+
+    Siguiendo nuevamente un procedimiento similar al de la parte anterior, se filtrará los datos de los tres canales para mejorar la relación señal-ruido de este evento pequeño.
+
+    \begin{minted}{python}
+        from obspy import UTCDateTime
+        from obspy.clients.fdsn import Client
+        import numpy as np
+        import matplotlib.pyplot as plt
+
+        client = Client("IRIS")
+
+        t_i = UTCDateTime("2018-05-05T04:15:00")
+        t_f = t_i + 64
+
+        st_noise = client.get_waveforms(
+            network="IU",
+            station="POHA",
+            location="00,10,20",
+            channel="BHZ,HNZ",
+            starttime=t_i,
+            endtime=t_f,)
+
+        t_i = UTCDateTime("2018-05-05T04:15:00") + 64
+        t_f = t_i + 20  # 20 segundos (duración del evento M 2.2)
+
+        st_event = client.get_waveforms(
+            network="IU",
+            station="POHA",
+            location="00,10,20",
+            channel="BHZ,HNZ",
+            starttime=t_i,
+            endtime=t_f,)
+
+        fig, axes = plt.subplots(3, 1, figsize=(10, 9), sharex=True)
+        for i in range (0,3):
+            tr_ra = st_noise[i].copy().detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+            tr_sp = st_event[i].copy().detrend("demean").detrend("linear").taper(max_percentage=0.05, type="cosine")
+
+            def calcular_psd(tr): 
+                data = tr.data
+                N = tr.stats.npts
+                dt = tr.stats.delta
+                Sr = tr.stats.sampling_rate
+
+                fft_vals = np.fft.rfft(data)
+                freqs = np.fft.rfftfreq(N,dt)
+                psd = (np.abs(fft_vals) ** 2) / (N * Sr)
+                psd[1:-1] *= 2
+                return freqs, psd
+
+            f_ra, psd_ra = calcular_psd(tr_ra)
+            f_sp, psd_sp = calcular_psd(tr_sp)
+
+            P_ra = np.trapezoid(psd_ra, f_ra)
+            P_sp = np.trapezoid(psd_sp, f_sp)
+
+            SNR_P = P_sp / P_ra
+            SNR_db = 10 * np.log10(SNR_P)
+            print(f"{tr_sp.id} | SNR Potencia: {SNR_P:.1f} | SNR (dB): {SNR_db:.1f} dB")
+
+            ax = axes[i]
+            ax.semilogx(
+                f_sp[1:],
+                10 * np.log10(psd_sp[1:]),
+                color = "navy",
+                lw = 1.0,
+                label = "Señal principal (20 s)")
+            ax.semilogx(
+                f_ra[1:],
+                10 * np.log10(psd_ra[1:]),
+                color = "crimson",
+                lw = 1.0,
+                alpha = 0.85,
+                label = "Ruido ambiental (64 s)")
+            ax.set_ylabel("PSD (dB)")
+            ax.set_title(f"{tr_sp.id} | SNR = {SNR_P:.1f} ({SNR_db:.1f} dB)")
+            ax.grid(True, which = "both", ls = "--", alpha = 0.5)
+            ax.legend(loc = "lower left")
+
+        axes[-1].set_xlabel("Frecuencia (Hz)")
+        plt.tight_layout()
+        plt.savefig("SNR_psd_tarea2", dpi = 600, bbox_inches = "tight")
+        plt.show()
+    \end{minted}
+
+    Obteniendo así la figura \ref{fig:SNR_psd_t2}.
+
+    \begin{figure}[H]
+        \centering
+            \includegraphics[width=0.85\textwidth]{SNR_psd_tarea2.png}
+            \caption{Relación señal-ruido en el dominio de la frecuencia para los canales \texttt{00.BHZ}, \texttt{10.BHZ} y \texttt{20.HNZ} de la estación IU.POHA.}
+            \label{fig:SNR_psd_t2}
+    \end{figure}
+
+    Al analizar los resultados obtenidos, notamos que el valor mayor de la relación señal-ruido (SNR) en potencia lo tiene el canal \texttt{20.HNZ}, sin embargo, la SNR de los otros dos canales no es despreciable, puesto que sus valores se acercan mucho al del acelerómetro. Además, notamos que para el canal \texttt{20.HNZ} en frecuencias medias (1 - 10 Hz) la diferencia entre la señal y el ruido es notoria, pero a frecuencias altas la interferencia entre ambas domina, lo que se vió reflejado en los espectrogramas anteriormente mostrados. Por otro lado, en el canal \texttt{00.BHZ}, se observa una diferencia entre la potencia de la señal principal y el ruido ambiental no tan marcado como en el acelerómetro, pero sí constante alrededor de las frecuencias que abarca, especialmente en el rango anteriormente mencionado (1 - 10 Hz). Para finalizar, el canal \texttt{10.BHZ} presenta un valor de la SNR intermedio entre ambos canales, destacando nuevamente una buena relación en esas frecuencias medias y empeorando esta misma hacia los extremos en frecuencias muy bajas y muy altas. Así, considero que dado el rango de frecuencias de cada canal y asociando este al rango que presenta un evento de baja magnitud, el acelerómetro debería ser el instrumento que mejor se adapte a esta situación, sin embargo, considero importante realizar un filtro de las frecuencias y no ocupar hasta la cota superior determinada por su frecuencia de Nyquist, quizás emparejarlo con la frecuencia de \texttt{10.BHZ} para poder hacer una mejor comparación y definir el instrumento más adecuado para este caso en particular.
+\end{enumerate}
+
+
 \begin{thebibliography}{9}
     \bibitem[IRIS, s.f.]{iris2018}
     Incorporated Research Institutions for Seismology. (s. f.). \textit{Wilber 3: Event hv70116556 (2018-05-04 22:32:54 UTC, M 6.9, Island of Hawaii, Hawaii)}. EarthScope Consortium. Recuperado el 26 de noviembre de 2026, de \url{https://ds.iris.edu/wilber3/find_stations/hv70116556}
     
-    \bibitem[U.S. Geological Survey, s.f.]{usgs2018}
+    \bibitem[U.S. Geological Survey, 2018a]{usgs2018}
     U.S. Geological Survey. (2018, 4 de mayo). \textit{M 6.9 - 19km SSW of Leilani Estates, Hawaii}. Earthquake Hazards Program. Recuperado el 26 de noviembre de 2026, de \url{https://earthquake.usgs.gov/earthquakes/eventpage/us1000dyad/origin/detail}
 
-    \bibitem[U.S. Geological Survey, s.f.]{usgs_poha}
-    U.S. Geological Survey. (s. f.). \textit{Station IU.POHA (Pohakuloa, HI, USA)}. Earthquake Hazards Program, Global Seismograph Network. Recuperado el 26 de noviembre de 2026, de \url{https://earthquake.usgs.gov/monitoring/operations/stations/IU/POHA/}
+    \bibitem[U.S. Geological Survey, 2018b]{usgs2018_phase}
+    U.S. Geological Survey. (2018, 4 de mayo). \textit{M 6.9 - 19 km SSW of Leilani Estates, Hawaii - Origin: Phase Data}. Earthquake Hazards Program. Recuperado el 5 de diciembre de 2026, de \url{https://earthquake.usgs.gov/earthquakes/eventpage/hv70116556/origin/phase}
+
+    \bibitem[U.S. Geological Survey, 2018c]{usgs_poha}
+    U.S. Geological Survey. (2018, 4 de mayo). \textit{Station IU.POHA (Pohakuloa, HI, USA)}. Earthquake Hazards Program, Global Seismograph Network. Recuperado el 26 de noviembre de 2026, de \url{https://earthquake.usgs.gov/monitoring/operations/stations/IU/POHA/}
 \end{thebibliography}
 
 \end{document}
